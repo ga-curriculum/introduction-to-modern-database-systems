@@ -131,10 +131,10 @@ graph LR
     REL --> R2[MySQL]
     REL --> R3[SQL Server]
 
-    NOREL --> N1[Document\nMongoDB]
-    NOREL --> N2[Key-Value\nRedis]
-    NOREL --> N3[Columnar\nCassandra]
-    NOREL --> N4[Graph\nNeo4j]
+    NOREL --> N1[Document - MongoDB]
+    NOREL --> N2[Key-Value - Redis]
+    NOREL --> N3[Columnar - Cassandra]
+    NOREL --> N4[Graph - Neo4j]
 
     DIST --> D1[Google Spanner]
     DIST --> D2[CockroachDB]
@@ -201,10 +201,10 @@ Relational databases are famous for their **ACID** properties — a set of guara
 
 ```mermaid
 graph TB
-    ACID[🔐 ACID Properties] --> A["⚛️ Atomicity\nAll-or-nothing:\nif any step fails,\nthe whole transaction rolls back"]
-    ACID --> C["✅ Consistency\nEvery transaction\nleaves the DB in\na valid state"]
-    ACID --> I["🔒 Isolation\nConcurrent transactions\ndon't interfere\nwith each other"]
-    ACID --> D["💾 Durability\nOnce committed,\ndata survives\ncrashes & restarts"]
+    ACID[ACID Properties] --> A["Atomicity: all-or-nothing, rolls back on failure"]
+    ACID --> C["Consistency: every transaction leaves the DB in a valid state"]
+    ACID --> I["Isolation: concurrent transactions do not interfere"]
+    ACID --> D["Durability: committed data survives crashes and restarts"]
 
     style ACID fill:#2C3E50,color:#fff
     style A fill:#3498DB,color:#fff
