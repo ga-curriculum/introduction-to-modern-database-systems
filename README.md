@@ -123,9 +123,9 @@ Modern databases belong to three broad families. Understanding these families is
 
 ```mermaid
 graph LR
-    DB[🗄️ Modern Databases] --> REL[🔷 Relational]
-    DB --> NOREL[🔶 Non-Relational / NoSQL]
-    DB --> DIST[🔴 Distributed]
+    DB[Modern Databases] --> REL[Relational]
+    DB --> NOREL[Non-Relational / NoSQL]
+    DB --> DIST[Distributed]
 
     REL --> R1[PostgreSQL]
     REL --> R2[MySQL]
@@ -354,10 +354,10 @@ Stores data as **nodes** (entities) and **edges** (relationships). Optimised for
 
 ```mermaid
 graph LR
-    ANA[👤 Ana] -->|FOLLOWS| MIGUEL[👤 Miguel]
-    ANA -->|LIKES| POST1[📄 Post: AI Trends]
+    ANA[Ana] -->|FOLLOWS| MIGUEL[Miguel]
+    ANA -->|LIKES| POST1[Post: AI Trends]
     MIGUEL -->|AUTHORED| POST1
-    MIGUEL -->|FOLLOWS| SOFIA[👤 Sofia]
+    MIGUEL -->|FOLLOWS| SOFIA[Sofia]
     SOFIA -->|LIKES| POST1
 
     style ANA fill:#3498DB,color:#fff
@@ -375,11 +375,11 @@ graph LR
 ```mermaid
 flowchart TD
     Q1{What does your data look like?}
-    Q1 -->|Flexible JSON / nested| DOC[📄 Document Store\nMongoDB, Firestore]
-    Q1 -->|Simple lookups by key| KV[🗝️ Key-Value\nRedis, DynamoDB]
-    Q1 -->|Time-series / events| COL[📊 Columnar\nCassandra, HBase]
-    Q1 -->|Highly connected entities| GR[🔗 Graph\nNeo4j, Neptune]
-    Q1 -->|Structured, relational| REL[🔷 Use SQL!\nPostgreSQL, MySQL]
+    Q1 -->|Flexible JSON / nested| DOC[Document Store: MongoDB, Firestore]
+    Q1 -->|Simple lookups by key| KV[Key-Value: Redis, DynamoDB]
+    Q1 -->|Time-series / events| COL[Columnar: Cassandra, HBase]
+    Q1 -->|Highly connected entities| GR[Graph: Neo4j, Neptune]
+    Q1 -->|Structured, relational| REL[Use SQL: PostgreSQL, MySQL]
 
     style DOC fill:#E67E22,color:#fff
     style KV fill:#E74C3C,color:#fff
@@ -412,13 +412,13 @@ Every distributed database must make a choice. The **CAP Theorem** says you can 
 
 ```mermaid
 graph TD
-    CAP[CAP Theorem] --> C[🟢 Consistency\nAll nodes see\nthe same data\nat the same time]
-    CAP --> A[🔵 Availability\nEvery request\ngets a response\n(not necessarily latest)]
-    CAP --> P[🔴 Partition Tolerance\nSystem works even\nif network splits\nbetween nodes]
+    CAP[CAP Theorem] --> C[Consistency: all nodes see the same data at the same time]
+    CAP --> A[Availability: every request gets a response]
+    CAP --> P[Partition Tolerance: system works even if nodes are disconnected]
 
-    C --- CP["CP Systems\ne.g. HBase, Zookeeper\n✅ C + P, ❌ A"]
-    A --- AP["AP Systems\ne.g. Cassandra, CouchDB\n✅ A + P, ❌ C"]
-    C --- CA["CA Systems\ne.g. Traditional RDBMS\n✅ C + A, ❌ P\n(single node only)"]
+    C --- CP["CP Systems: HBase, Zookeeper"]
+    A --- AP["AP Systems: Cassandra, CouchDB"]
+    C --- CA["CA Systems: Traditional RDBMS - single node only"]
 
     style C fill:#27AE60,color:#fff
     style A fill:#3498DB,color:#fff
@@ -440,13 +440,13 @@ There are two main ways to spread data across multiple servers:
 
 ```mermaid
 graph LR
-    W[✍️ Write] --> P[(Primary\nNode)]
-    P --> R1[(Replica 1\nRead)]
-    P --> R2[(Replica 2\nRead)]
-    P --> R3[(Replica 3\nRead)]
-    R1 --> RD1[👤 User\nEU]
-    R2 --> RD2[👤 User\nUS]
-    R3 --> RD3[👤 User\nASIA]
+    W[Write] --> P[(Primary Node)]
+    P --> R1[(Replica 1 - Read)]
+    P --> R2[(Replica 2 - Read)]
+    P --> R3[(Replica 3 - Read)]
+    R1 --> RD1[User: EU]
+    R2 --> RD2[User: US]
+    R3 --> RD3[User: ASIA]
 
     style P fill:#E74C3C,color:#fff
     style R1 fill:#3498DB,color:#fff
@@ -464,10 +464,10 @@ graph LR
 
 ```mermaid
 graph TB
-    DATA[All Data: Users A-Z] --> S1[(Shard 1\nUsers A-H)]
-    DATA --> S2[(Shard 2\nUsers I-P)]
-    DATA --> S3[(Shard 3\nUsers Q-Z)]
-    Q[Query: User 'Maria'] --> ROUTER{Shard\nRouter}
+    DATA[All Data: Users A-Z] --> S1[(Shard 1: Users A-H)]
+    DATA --> S2[(Shard 2: Users I-P)]
+    DATA --> S3[(Shard 3: Users Q-Z)]
+    Q[Query: User Maria] --> ROUTER{Shard Router}
     ROUTER -->|Q-Z shard| S3
 
     style DATA fill:#2C3E50,color:#fff
@@ -487,14 +487,14 @@ graph TB
 
 ```mermaid
 graph TB
-    APP[📱 Application Tier] --> LB[Load Balancer]
-    LB --> PG1[(PostgreSQL\nPrimary)]
+    APP[Application Tier] --> LB[Load Balancer]
+    LB --> PG1[(PostgreSQL Primary)]
     LB --> CACHE[Redis Cache]
-    PG1 --> PG2[(PostgreSQL\nRead Replica EU)]
-    PG1 --> PG3[(PostgreSQL\nRead Replica US)]
-    APP --> MONGO[(MongoDB Atlas\nDocument Store)]
-    APP --> DW[☁️ BigQuery\nData Warehouse]
-    MONGO --> PIPELINE[ETL Pipeline\nAirflow]
+    PG1 --> PG2[(PostgreSQL Read Replica EU)]
+    PG1 --> PG3[(PostgreSQL Read Replica US)]
+    APP --> MONGO[(MongoDB Atlas Document Store)]
+    APP --> DW[BigQuery Data Warehouse]
+    MONGO --> PIPELINE[ETL Pipeline - Airflow]
     PG1 --> PIPELINE
     PIPELINE --> DW
 
@@ -517,12 +517,12 @@ Every system you build will be evaluated against three properties:
 
 ```mermaid
 graph TB
-    GOAL[Modern Database Goals] --> SC[📈 Scalability\nHandle more data\nand more users\nwithout breaking]
-    GOAL --> PE[⚡ Performance\nQueries execute\nfast — milliseconds,\nnot minutes]
-    GOAL --> RE[🛡️ Reliability\nSystem stays up\nand data stays\naccurate]
+    GOAL[Modern Database Goals] --> SC[Scalability: handle more data and more users]
+    GOAL --> PE[Performance: queries execute fast]
+    GOAL --> RE[Reliability: system stays up and data stays accurate]
 
-    SC --> SC1[Vertical Scaling\nBigger machine]
-    SC --> SC2[Horizontal Scaling\nMore machines]
+    SC --> SC1[Vertical Scaling - Bigger machine]
+    SC --> SC2[Horizontal Scaling - More machines]
     PE --> PE1[Indexing]
     PE --> PE2[Caching]
     PE --> PE3[Query optimisation]
@@ -556,10 +556,10 @@ Without an index, finding one row in a million-row table means reading every row
 
 ```mermaid
 graph LR
-    Q[Query: WHERE email = 'ana@example.com'] --> NOIDX{No Index}
-    NOIDX --> SCAN[Read all 1,000,000 rows\n😰 Slow]
-    Q --> IDX{With Index\nb-tree on email}
-    IDX --> FAST[Jump directly to row\n⚡ Fast]
+    Q[Query: WHERE email = ana@example.com] --> NOIDX{No Index}
+    NOIDX --> SCAN[Read all 1000000 rows - SLOW]
+    Q --> IDX{With B-tree Index on email}
+    IDX --> FAST[Jump directly to row - FAST]
 
     style SCAN fill:#E74C3C,color:#fff
     style FAST fill:#27AE60,color:#fff
@@ -596,15 +596,15 @@ Use this checklist when approaching a new system design problem:
 
 ```mermaid
 flowchart TD
-    START[New system requirement] --> Q1{Is schema\nfixed or flexible?}
-    Q1 -->|Fixed| Q2{Need ACID\ntransactions?}
-    Q1 -->|Flexible| Q3{What's the\ndata model?}
-    Q2 -->|Yes| REL[🔷 Relational\nPostgreSQL / MySQL]
-    Q2 -->|No, but SQL| WH[☁️ Data Warehouse\nBigQuery / Snowflake]
-    Q3 -->|JSON documents| DOC[📄 MongoDB]
-    Q3 -->|Key lookups / cache| KV[🗝️ Redis]
-    Q3 -->|Time-series / events| COL[📊 Cassandra]
-    Q3 -->|Connected entities| GR[🔗 Neo4j]
+    START[New system requirement] --> Q1{Is schema fixed or flexible?}
+    Q1 -->|Fixed| Q2{Need ACID transactions?}
+    Q1 -->|Flexible| Q3{What is the data model?}
+    Q2 -->|Yes| REL[Relational - PostgreSQL or MySQL]
+    Q2 -->|No, but SQL| WH[Data Warehouse - BigQuery or Snowflake]
+    Q3 -->|JSON documents| DOC[Document - MongoDB]
+    Q3 -->|Key lookups / cache| KV[Key-Value - Redis]
+    Q3 -->|Time-series / events| COL[Columnar - Cassandra]
+    Q3 -->|Connected entities| GR[Graph - Neo4j]
 
     style REL fill:#3498DB,color:#fff
     style WH fill:#8E44AD,color:#fff
