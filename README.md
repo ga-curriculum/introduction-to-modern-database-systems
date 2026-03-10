@@ -1,5 +1,10 @@
 # Module 1: Introduction to Modern Database Systems
 
+![Module](https://img.shields.io/badge/Module_1-Intro_to_Modern_Databases-58A6FF?style=for-the-badge)
+![Duration](https://img.shields.io/badge/Duration-120_min-3FB950?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-PostgreSQL-F78166?style=for-the-badge&logo=postgresql&logoColor=white)
+![Level](https://img.shields.io/badge/Level-Beginner-BC8CFF?style=for-the-badge)
+
 **Session Time:** 120 minutes
 
 ---
@@ -38,7 +43,7 @@ By the end of this module, you'll be able to:
 
 ## What You Will Learn
 
-Databases are the backbone of every data-driven organisation — from the e-commerce platform processing your orders, to the bank tracking your transactions, to the recommendation engine suggesting your next show. But the word *"database"* no longer means a single thing.
+Databases are the backbone of every data-driven organization — from the e-commerce platform processing your orders, to the bank tracking your transactions, to the recommendation engine suggesting your next show. But the word *"database"* no longer means a single thing.
 
 In this module you will build a **mental map of the modern database landscape**: where relational systems still reign, where NoSQL thrives, and why distributed architectures exist. By the end, you will be able to look at a system requirement and confidently reason about which category of database belongs there.
 
@@ -67,7 +72,7 @@ timeline
           : Managed services, vector DBs, serverless
 ```
 
-For decades, the relational model (think MySQL, PostgreSQL, Oracle) was *the* database. It was organised, consistent, and safe. Then the internet happened. Suddenly you needed to store billions of user profiles, serve millions of concurrent requests, and keep data in 12 data centres at once.
+For decades, the relational model (think MySQL, PostgreSQL, Oracle) was *the* database. It was organized, consistent, and safe. Then the internet happened. Suddenly you needed to store billions of user profiles, serve millions of concurrent requests, and keep data in 12 data centers at once.
 
 The database world responded by diversifying. Today a single product — say, Instagram — might use:
 
@@ -97,17 +102,20 @@ graph TD
     C --> F[Transaction Manager]
     F --> G[Lock Manager]
     C --> H[Index Manager]
-    
-    style A fill:#4A90D9,color:#fff
-    style B fill:#E67E22,color:#fff
-    style C fill:#27AE60,color:#fff
-    style D fill:#8E44AD,color:#fff
-    style E fill:#E74C3C,color:#fff
+
+    style A fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style B fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style C fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style D fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
+    style E fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style F fill:#2A2A1A,color:#E3B341,stroke:#E3B341
+    style G fill:#161B22,color:#8B949E,stroke:#30363D
+    style H fill:#161B22,color:#8B949E,stroke:#30363D
 ```
 
 | Component | What It Does |
 |-----------|-------------|
-| **Query Engine** | Parses, optimises, and executes your query |
+| **Query Engine** | Parses, optimizes, and executes your query |
 | **Storage Engine** | Manages how data is physically stored and retrieved |
 | **Cache Layer** | Keeps frequently-accessed data in memory for speed |
 | **Transaction Manager** | Ensures operations are atomic and consistent |
@@ -120,6 +128,8 @@ graph TD
 ## 2. The Three Database Families
 
 Modern databases belong to three broad families. Understanding these families is your first and most important conceptual tool.
+
+![Database Families Map](assets/db_families.png)
 
 ```mermaid
 graph LR
@@ -140,9 +150,20 @@ graph LR
     DIST --> D2[CockroachDB]
     DIST --> D3[Apache Cassandra]
 
-    style REL fill:#3498DB,color:#fff
-    style NOREL fill:#E67E22,color:#fff
-    style DIST fill:#E74C3C,color:#fff
+    style DB fill:#161B22,color:#E6EDF3,stroke:#58A6FF
+    style REL fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style NOREL fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style DIST fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
+    style R1 fill:#161B22,color:#58A6FF,stroke:#30363D
+    style R2 fill:#161B22,color:#58A6FF,stroke:#30363D
+    style R3 fill:#161B22,color:#58A6FF,stroke:#30363D
+    style N1 fill:#161B22,color:#F78166,stroke:#30363D
+    style N2 fill:#161B22,color:#F78166,stroke:#30363D
+    style N3 fill:#161B22,color:#F78166,stroke:#30363D
+    style N4 fill:#161B22,color:#F78166,stroke:#30363D
+    style D1 fill:#161B22,color:#BC8CFF,stroke:#30363D
+    style D2 fill:#161B22,color:#BC8CFF,stroke:#30363D
+    style D3 fill:#161B22,color:#BC8CFF,stroke:#30363D
 ```
 
 Here's the headline comparison:
@@ -162,7 +183,7 @@ Here's the headline comparison:
 
 ### The Core Idea: Everything Is a Table
 
-A relational database organises data into **tables** (also called *relations*). Each table has:
+A relational database organizes data into **tables** (also called *relations*). Each table has:
 
 - **Columns** — the attributes (e.g., `user_id`, `email`, `created_at`)
 - **Rows** — individual records (e.g., one user)
@@ -201,21 +222,21 @@ Relational databases are famous for their **ACID** properties — a set of guara
 
 ```mermaid
 graph TB
-    ACID[ACID Properties] --> A["Atomicity: all-or-nothing, rolls back on failure"]
-    ACID --> C["Consistency: every transaction leaves the DB in a valid state"]
-    ACID --> I["Isolation: concurrent transactions do not interfere"]
-    ACID --> D["Durability: committed data survives crashes and restarts"]
+    ACID[ACID Properties] --> A["⚛️ Atomicity: all-or-nothing, rolls back on failure"]
+    ACID --> C["✅ Consistency: every transaction leaves the DB in a valid state"]
+    ACID --> I["🔒 Isolation: concurrent transactions do not interfere"]
+    ACID --> D["💾 Durability: committed data survives crashes and restarts"]
 
-    style ACID fill:#2C3E50,color:#fff
-    style A fill:#3498DB,color:#fff
-    style C fill:#27AE60,color:#fff
-    style I fill:#E67E22,color:#fff
-    style D fill:#8E44AD,color:#fff
+    style ACID fill:#161B22,color:#E6EDF3,stroke:#58A6FF
+    style A fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style C fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style I fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style D fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
 ```
 
 #### 🏦 Why ACID Matters — A Bank Transfer Example
 
-Imagine transferring €100 from Account A to Account B:
+Imagine transferring $100 from Account A to Account B:
 
 ```sql
 BEGIN TRANSACTION;
@@ -226,7 +247,7 @@ UPDATE accounts SET balance = balance + 100 WHERE account_id = 'B';
 COMMIT;
 ```
 
-**Without ACID:** If the server crashes after the first UPDATE but before the second, Account A loses €100 and Account B gets nothing. Money disappears.
+**Without ACID:** If the server crashes after the first UPDATE but before the second, Account A loses $100 and Account B gets nothing. Money disappears.
 
 **With ACID (Atomicity):** The transaction either completes fully or rolls back completely. No partial states.
 
@@ -250,12 +271,12 @@ COMMIT;
 
 ### 🛠️ Follow-Along: Exploring PostgreSQL Structure
 
-Connect to your PostgreSQL instance and run these queries. Observe the schema structure:
+Connect to your PostgreSQL instance and run these queries:
 
 ```sql
 -- List all tables in the current database
-SELECT table_name 
-FROM information_schema.tables 
+SELECT table_name
+FROM information_schema.tables
 WHERE table_schema = 'public';
 
 -- Examine column structure of a table
@@ -277,7 +298,7 @@ JOIN information_schema.constraint_column_usage AS ccu
 WHERE tc.constraint_type = 'FOREIGN KEY';
 ```
 
-> 🔍 **What to notice:** How many tables exist? How are they connected? Can you visualise the ER diagram from just the foreign keys?
+> 🔍 **What to notice:** How many tables exist? How are they connected? Can you visualize the ER diagram from just the foreign keys?
 
 ---
 
@@ -291,7 +312,7 @@ In the mid-2000s, companies like Google, Amazon, and Facebook hit a wall with re
 - Write data at massive speed (millions of events/second)
 - Scale horizontally across hundreds of servers
 
-The relational model wasn't designed for this. **NoSQL** (Not Only SQL) databases were born to solve these problems — each with a different data model suited to a different problem.
+The relational model wasn't designed for this. **NoSQL** (Not Only SQL) databases were born to solve these problems.
 
 ---
 
@@ -299,10 +320,7 @@ The relational model wasn't designed for this. **NoSQL** (Not Only SQL) database
 
 #### 📄 Document Stores (e.g., MongoDB)
 
-Stores data as JSON-like documents. Each document can have different fields.
-
 ```json
-// User document — flexible, nested, no fixed schema
 {
   "_id": "usr_12345",
   "name": "Ana Costa",
@@ -311,18 +329,15 @@ Stores data as JSON-like documents. Each document can have different fields.
     "theme": "dark",
     "notifications": ["email", "push"]
   },
-  "tags": ["premium", "verified"],
-  "last_login": "2025-10-15T09:34:00Z"
+  "tags": ["premium", "verified"]
 }
 ```
 
-**Best for:** Content management, catalogues, user profiles, event data
+**Best for:** Content management, catalogs, user profiles, event data
 
 ---
 
 #### 🗝️ Key-Value Stores (e.g., Redis)
-
-The simplest model: a key maps to a value. Extremely fast.
 
 ```
 SET session:user_12345  '{"cart": ["item_a", "item_b"], "expires": 3600}'
@@ -335,22 +350,11 @@ GET session:user_12345
 
 #### 📊 Columnar / Wide-Column Stores (e.g., Cassandra)
 
-Organises data by columns rather than rows. Designed for massive write throughput and time-series data.
-
-```
-Row Key: user_12345
-  column: 2025-10-01 09:00 → { event: "login", region: "EU" }
-  column: 2025-10-01 09:05 → { event: "purchase", amount: 49.99 }
-  column: 2025-10-01 10:12 → { event: "logout" }
-```
-
 **Best for:** Time-series data, IoT telemetry, activity logs, analytics at scale
 
 ---
 
 #### 🔗 Graph Databases (e.g., Neo4j)
-
-Stores data as **nodes** (entities) and **edges** (relationships). Optimised for traversing connections.
 
 ```mermaid
 graph LR
@@ -360,152 +364,103 @@ graph LR
     MIGUEL -->|FOLLOWS| SOFIA[Sofia]
     SOFIA -->|LIKES| POST1
 
-    style ANA fill:#3498DB,color:#fff
-    style MIGUEL fill:#E67E22,color:#fff
-    style SOFIA fill:#27AE60,color:#fff
-    style POST1 fill:#8E44AD,color:#fff
+    style ANA fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style MIGUEL fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style SOFIA fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style POST1 fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
 ```
 
-**Best for:** Social networks, fraud detection, recommendation engines, knowledge graphs
+**Best for:** Social networks, fraud detection, recommendation engines
 
 ---
 
-### NoSQL at a Glance — Decision Guide
+### NoSQL Decision Guide
 
 ```mermaid
 flowchart TD
     Q1{What does your data look like?}
-    Q1 -->|Flexible JSON / nested| DOC[Document Store: MongoDB, Firestore]
-    Q1 -->|Simple lookups by key| KV[Key-Value: Redis, DynamoDB]
-    Q1 -->|Time-series / events| COL[Columnar: Cassandra, HBase]
-    Q1 -->|Highly connected entities| GR[Graph: Neo4j, Neptune]
-    Q1 -->|Structured, relational| REL[Use SQL: PostgreSQL, MySQL]
+    Q1 -->|Flexible JSON / nested| DOC[Document Store: MongoDB]
+    Q1 -->|Simple lookups by key| KV[Key-Value: Redis]
+    Q1 -->|Time-series / events| COL[Columnar: Cassandra]
+    Q1 -->|Highly connected entities| GR[Graph: Neo4j]
+    Q1 -->|Structured, relational| REL[Use SQL: PostgreSQL]
 
-    style DOC fill:#E67E22,color:#fff
-    style KV fill:#E74C3C,color:#fff
-    style COL fill:#8E44AD,color:#fff
-    style GR fill:#27AE60,color:#fff
-    style REL fill:#3498DB,color:#fff
+    style Q1 fill:#161B22,color:#E3B341,stroke:#E3B341
+    style DOC fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style KV fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style COL fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
+    style GR fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style REL fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
 ```
 
 ---
 
 ## 5. Distributed Databases — Thinking Beyond One Machine
 
-### The Problem With One Server
-
-A single database server has hard limits:
-
-- **CPU** — can only process so many queries simultaneously
-- **RAM** — can only keep so much data in memory
-- **Disk** — can only store so much data
-- **Network** — can only handle so much traffic
-- **Geography** — users far away experience high latency
-
-When your system outgrows one machine, you need to **distribute** it.
-
----
-
 ### The CAP Theorem — A Fundamental Trade-Off
 
-Every distributed database must make a choice. The **CAP Theorem** says you can only guarantee **two of three** properties simultaneously:
+Every distributed database must choose. The **CAP Theorem** says you can only guarantee **two of three** properties simultaneously:
+
+![CAP Theorem](assets/cap_theorem.png)
 
 ```mermaid
 graph TD
-    CAP[CAP Theorem] --> C[Consistency: all nodes see the same data at the same time]
+    CAP[CAP Theorem] --> C[Consistency: all nodes see the same data]
     CAP --> A[Availability: every request gets a response]
-    CAP --> P[Partition Tolerance: system works even if nodes are disconnected]
+    CAP --> P[Partition Tolerance: works even if nodes disconnect]
 
-    C --- CP["CP Systems: HBase, Zookeeper"]
-    A --- AP["AP Systems: Cassandra, CouchDB"]
-    C --- CA["CA Systems: Traditional RDBMS - single node only"]
+    C --- CP[CP Systems: HBase, Zookeeper]
+    A --- AP[AP Systems: Cassandra, CouchDB]
+    C --- CA[CA Systems: Traditional RDBMS - single node]
 
-    style C fill:#27AE60,color:#fff
-    style A fill:#3498DB,color:#fff
-    style P fill:#E74C3C,color:#fff
-    style CP fill:#8E44AD,color:#fff
-    style AP fill:#E67E22,color:#fff
-    style CA fill:#2C3E50,color:#fff
+    style CAP fill:#161B22,color:#E6EDF3,stroke:#58A6FF
+    style C fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style A fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style P fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style CP fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
+    style AP fill:#2A2A1A,color:#E3B341,stroke:#E3B341
+    style CA fill:#161B22,color:#8B949E,stroke:#30363D
 ```
 
-> ⚠️ **Important:** In the real world, network partitions *always* happen eventually. So the real choice is almost always between **CP** (consistency over availability) and **AP** (availability over consistency).
+> ⚠️ **Important:** In the real world, network partitions *always* happen eventually. The real choice is almost always between **CP** (consistency over availability) and **AP** (availability over consistency).
 
 ---
 
 ### Distribution Strategies
-
-There are two main ways to spread data across multiple servers:
 
 #### Replication — Copies for Speed & Reliability
 
 ```mermaid
 graph LR
     W[Write] --> P[(Primary Node)]
-    P --> R1[(Replica 1 - Read)]
-    P --> R2[(Replica 2 - Read)]
-    P --> R3[(Replica 3 - Read)]
-    R1 --> RD1[User: EU]
-    R2 --> RD2[User: US]
-    R3 --> RD3[User: ASIA]
+    P --> R1[(Replica 1 - EU)]
+    P --> R2[(Replica 2 - US)]
+    P --> R3[(Replica 3 - ASIA)]
 
-    style P fill:#E74C3C,color:#fff
-    style R1 fill:#3498DB,color:#fff
-    style R2 fill:#3498DB,color:#fff
-    style R3 fill:#3498DB,color:#fff
+    style W fill:#161B22,color:#E6EDF3,stroke:#30363D
+    style P fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style R1 fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style R2 fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style R3 fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
 ```
-
-**Replication:** Copies of the same data live on multiple nodes. Reads can go to any replica (fast, local). Writes go to primary and propagate.
-
-**Use when:** High read load, geographic distribution, disaster recovery
-
----
 
 #### Sharding — Split for Write Scale
 
 ```mermaid
 graph TB
-    DATA[All Data: Users A-Z] --> S1[(Shard 1: Users A-H)]
-    DATA --> S2[(Shard 2: Users I-P)]
-    DATA --> S3[(Shard 3: Users Q-Z)]
+    DATA[All Data: Users A-Z] --> S1[(Shard 1: A-H)]
+    DATA --> S2[(Shard 2: I-P)]
+    DATA --> S3[(Shard 3: Q-Z)]
     Q[Query: User Maria] --> ROUTER{Shard Router}
     ROUTER -->|Q-Z shard| S3
 
-    style DATA fill:#2C3E50,color:#fff
-    style S1 fill:#27AE60,color:#fff
-    style S2 fill:#E67E22,color:#fff
-    style S3 fill:#8E44AD,color:#fff
-    style ROUTER fill:#E74C3C,color:#fff
+    style DATA fill:#161B22,color:#E6EDF3,stroke:#30363D
+    style S1 fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style S2 fill:#2A2A1A,color:#E3B341,stroke:#E3B341
+    style S3 fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
+    style ROUTER fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style Q fill:#161B22,color:#E6EDF3,stroke:#30363D
 ```
-
-**Sharding:** Each node holds a *subset* of the data, determined by a shard key. Queries are routed to the right shard.
-
-**Use when:** Data volume exceeds one machine, massive write throughput needed
-
----
-
-### Real-World Distributed Architecture: A Modern Data Platform
-
-```mermaid
-graph TB
-    APP[Application Tier] --> LB[Load Balancer]
-    LB --> PG1[(PostgreSQL Primary)]
-    LB --> CACHE[Redis Cache]
-    PG1 --> PG2[(PostgreSQL Read Replica EU)]
-    PG1 --> PG3[(PostgreSQL Read Replica US)]
-    APP --> MONGO[(MongoDB Atlas Document Store)]
-    APP --> DW[BigQuery Data Warehouse]
-    MONGO --> PIPELINE[ETL Pipeline - Airflow]
-    PG1 --> PIPELINE
-    PIPELINE --> DW
-
-    style APP fill:#2C3E50,color:#fff
-    style LB fill:#E74C3C,color:#fff
-    style CACHE fill:#E67E22,color:#fff
-    style DW fill:#3498DB,color:#fff
-    style PIPELINE fill:#27AE60,color:#fff
-```
-
-> 🗺️ **Notice:** A production system rarely uses just one database. Different parts of the system use the *right* database for their specific need. This is called **polyglot persistence**.
 
 ---
 
@@ -513,26 +468,33 @@ graph TB
 
 ### Three Goals, Always in Tension
 
-Every system you build will be evaluated against three properties:
-
 ```mermaid
 graph TB
-    GOAL[Modern Database Goals] --> SC[Scalability: handle more data and more users]
-    GOAL --> PE[Performance: queries execute fast]
-    GOAL --> RE[Reliability: system stays up and data stays accurate]
+    GOAL[Modern Database Goals] --> SC[Scalability]
+    GOAL --> PE[Performance]
+    GOAL --> RE[Reliability]
 
     SC --> SC1[Vertical Scaling - Bigger machine]
     SC --> SC2[Horizontal Scaling - More machines]
     PE --> PE1[Indexing]
     PE --> PE2[Caching]
-    PE --> PE3[Query optimisation]
+    PE --> PE3[Query optimization]
     RE --> RE1[Replication]
     RE --> RE2[Backups]
     RE --> RE3[Failover]
 
-    style SC fill:#3498DB,color:#fff
-    style PE fill:#E67E22,color:#fff
-    style RE fill:#27AE60,color:#fff
+    style GOAL fill:#161B22,color:#E6EDF3,stroke:#58A6FF
+    style SC fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style PE fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style RE fill:#1A2A1A,color:#3FB950,stroke:#3FB950
+    style SC1 fill:#161B22,color:#8B949E,stroke:#30363D
+    style SC2 fill:#161B22,color:#8B949E,stroke:#30363D
+    style PE1 fill:#161B22,color:#8B949E,stroke:#30363D
+    style PE2 fill:#161B22,color:#8B949E,stroke:#30363D
+    style PE3 fill:#161B22,color:#8B949E,stroke:#30363D
+    style RE1 fill:#161B22,color:#8B949E,stroke:#30363D
+    style RE2 fill:#161B22,color:#8B949E,stroke:#30363D
+    style RE3 fill:#161B22,color:#8B949E,stroke:#30363D
 ```
 
 ---
@@ -552,20 +514,21 @@ graph TB
 
 ### Performance: Why Indexes Change Everything
 
-Without an index, finding one row in a million-row table means reading every row — a **full table scan**.
-
 ```mermaid
 graph LR
     Q[Query: WHERE email = ana@example.com] --> NOIDX{No Index}
-    NOIDX --> SCAN[Read all 1000000 rows - SLOW]
-    Q --> IDX{With B-tree Index on email}
-    IDX --> FAST[Jump directly to row - FAST]
+    Q --> IDX{With B-tree Index}
+    NOIDX --> SCAN[Read all 1,000,000 rows — SLOW ⚠️]
+    IDX --> FAST[Jump directly to row — FAST ✅]
 
-    style SCAN fill:#E74C3C,color:#fff
-    style FAST fill:#27AE60,color:#fff
+    style Q fill:#161B22,color:#E6EDF3,stroke:#30363D
+    style NOIDX fill:#161B22,color:#E3B341,stroke:#E3B341
+    style IDX fill:#161B22,color:#E3B341,stroke:#E3B341
+    style SCAN fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style FAST fill:#1A2A1A,color:#3FB950,stroke:#3FB950
 ```
 
-> 💡 An index is a separate data structure (usually a B-tree) that maps column values to row locations. It's like the index at the back of a book — you find the word, then jump to the right page.
+> 💡 An index is like the index at the back of a book — you find the word, then jump to the right page.
 
 ---
 
@@ -586,13 +549,11 @@ graph LR
 | 99.99% | 52 minutes | 4.3 minutes |
 | 99.999% | 5.3 minutes | 26 seconds |
 
-Enterprise systems typically target **99.99%** ("four nines") or better. Achieving this requires replication, automated failover, and geographically distributed nodes.
+Enterprise systems typically target **99.99%** ("four nines") or better.
 
 ---
 
 ### ✅ Decision Framework: Choosing the Right Database
-
-Use this checklist when approaching a new system design problem:
 
 ```mermaid
 flowchart TD
@@ -606,12 +567,16 @@ flowchart TD
     Q3 -->|Time-series / events| COL[Columnar - Cassandra]
     Q3 -->|Connected entities| GR[Graph - Neo4j]
 
-    style REL fill:#3498DB,color:#fff
-    style WH fill:#8E44AD,color:#fff
-    style DOC fill:#E67E22,color:#fff
-    style KV fill:#E74C3C,color:#fff
-    style COL fill:#27AE60,color:#fff
-    style GR fill:#2ECC71,color:#fff
+    style START fill:#161B22,color:#E6EDF3,stroke:#30363D
+    style Q1 fill:#161B22,color:#E3B341,stroke:#E3B341
+    style Q2 fill:#161B22,color:#E3B341,stroke:#E3B341
+    style Q3 fill:#161B22,color:#E3B341,stroke:#E3B341
+    style REL fill:#1C2A3A,color:#58A6FF,stroke:#58A6FF
+    style WH fill:#221A2A,color:#BC8CFF,stroke:#BC8CFF
+    style DOC fill:#2A1C0D,color:#F78166,stroke:#F78166
+    style KV fill:#2A1A1A,color:#F85149,stroke:#F85149
+    style COL fill:#1A2A3A,color:#39D353,stroke:#39D353
+    style GR fill:#1A2A1A,color:#3FB950,stroke:#3FB950
 ```
 
 ---
@@ -626,7 +591,7 @@ In the companion lab for this module, you will:
 4. **Compare** the relational structure with a sample MongoDB document from the same domain
 5. **Document** your observations: what's similar? what's fundamentally different?
 
-The lab is in [`/lab/README.md`](./lab/README.md).
+The lab is in [`Lab-Exploring-Modern-Database-Architectures/README.md`](./Lab-Exploring-Modern-Database-Architectures/README.md).
 
 ---
 
@@ -652,13 +617,11 @@ Take 5 minutes and think through these questions before moving to the lab:
 **Deep Dives**
 - [Designing Data-Intensive Applications — Martin Kleppmann (O'Reilly)](https://dataintensive.net/) — *the* definitive book on modern database systems
 - [CAP Theorem Explained — Brewer's Original Talk](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/)
-- [The Original Relational Model Paper — E.F. Codd, 1970](https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf)
 
 **Interactive Practice**
 - [SQLZoo — Interactive SQL tutorials](https://sqlzoo.net/)
 - [MongoDB University — Free courses](https://university.mongodb.com/)
-- [Use the Index, Luke — SQL indexing deep dive](https://use-the-index-luke.com/)
 
 **Next in This Course**
-- 📘 Module 2: Database Design and Normalisation
+- 📘 Module 2: Database Design and Normalization
 - 📘 Module 3: Querying and Managing Relational Data with SQL
