@@ -1,0 +1,215 @@
+[
+  {
+    "_id": "order_001",
+    "order_date": "2024-01-05T10:30:00Z",
+    "status": "completed",
+    "total_amount": 124.98,
+    "customer": {
+      "customer_id": 1,
+      "first_name": "Alice",
+      "last_name": "Johnson",
+      "email": "alice.johnson@email.com",
+      "country": "United States"
+    },
+    "items": [
+      {
+        "product_id": 1,
+        "name": "Wireless Noise-Cancelling Headphones",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 89.99,
+        "line_total": 89.99
+      },
+      {
+        "product_id": 2,
+        "name": "USB-C Charging Hub — 7 Port",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 34.99,
+        "line_total": 34.99
+      }
+    ],
+    "shipping_address": {
+      "street": "221 Maple Ave",
+      "city": "Austin",
+      "state": "TX",
+      "postal_code": "78701",
+      "country": "United States"
+    }
+  },
+  {
+    "_id": "order_005",
+    "order_date": "2024-01-22T16:00:00Z",
+    "status": "completed",
+    "total_amount": 164.97,
+    "customer": {
+      "customer_id": 3,
+      "first_name": "Sofia",
+      "last_name": "Martins",
+      "email": "sofia.martins@email.com",
+      "country": "Brazil"
+    },
+    "items": [
+      {
+        "product_id": 3,
+        "name": "Mechanical Keyboard — Tenkeyless",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 119.00,
+        "line_total": 119.00
+      },
+      {
+        "product_id": 7,
+        "name": "Python Crash Course — 3rd Edition",
+        "category": "Books",
+        "quantity": 1,
+        "unit_price": 29.99,
+        "line_total": 29.99
+      },
+      {
+        "product_id": 18,
+        "name": "Reef-Safe Sunscreen SPF 50",
+        "category": "Health & Beauty",
+        "quantity": 1,
+        "unit_price": 15.98,
+        "line_total": 15.98
+      }
+    ],
+    "shipping_address": {
+      "street": "Rua das Flores 42",
+      "city": "São Paulo",
+      "state": "SP",
+      "postal_code": "01310-100",
+      "country": "Brazil"
+    }
+  },
+  {
+    "_id": "order_014",
+    "order_date": "2024-03-08T13:30:00Z",
+    "status": "completed",
+    "total_amount": 209.98,
+    "customer": {
+      "customer_id": 8,
+      "first_name": "Claudia",
+      "last_name": "Becker",
+      "email": "claudia.becker@email.com",
+      "country": "Germany"
+    },
+    "items": [
+      {
+        "product_id": 1,
+        "name": "Wireless Noise-Cancelling Headphones",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 89.99,
+        "line_total": 89.99
+      },
+      {
+        "product_id": 3,
+        "name": "Mechanical Keyboard — Tenkeyless",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 119.00,
+        "line_total": 119.00
+      }
+    ],
+    "shipping_address": {
+      "street": "Berliner Str. 88",
+      "city": "Munich",
+      "state": "Bavaria",
+      "postal_code": "80331",
+      "country": "Germany"
+    },
+    "gift_message": "Happy Birthday!"
+  },
+  {
+    "_id": "order_017",
+    "order_date": "2024-04-10T14:00:00Z",
+    "status": "completed",
+    "total_amount": 149.97,
+    "customer": {
+      "customer_id": 10,
+      "first_name": "Mei",
+      "last_name": "Chen",
+      "email": "mei.chen@email.com",
+      "country": "China"
+    },
+    "items": [
+      {
+        "product_id": 3,
+        "name": "Mechanical Keyboard — Tenkeyless",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 119.00,
+        "line_total": 119.00
+      },
+      {
+        "product_id": 8,
+        "name": "Merino Wool Running Socks — 3 Pack",
+        "category": "Clothing",
+        "quantity": 1,
+        "unit_price": 18.00,
+        "line_total": 18.00
+      },
+      {
+        "product_id": 18,
+        "name": "Reef-Safe Sunscreen SPF 50",
+        "category": "Health & Beauty",
+        "quantity": 1,
+        "unit_price": 16.99,
+        "line_total": 16.99
+      }
+    ],
+    "shipping_address": {
+      "street": "No. 15 Wangfujing Street",
+      "city": "Beijing",
+      "district": "Dongcheng",
+      "postal_code": "100006",
+      "country": "China"
+    }
+  },
+  {
+    "_id": "order_023",
+    "order_date": "2024-06-07T10:00:00Z",
+    "status": "completed",
+    "total_amount": 110.98,
+    "customer": {
+      "customer_id": 15,
+      "first_name": "Noah",
+      "last_name": "Williams",
+      "email": "noah.williams@email.com",
+      "country": "Australia"
+    },
+    "items": [
+      {
+        "product_id": 4,
+        "name": "Portable Bluetooth Speaker",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 59.99,
+        "line_total": 59.99
+      },
+      {
+        "product_id": 14,
+        "name": "Foam Roller — High Density",
+        "category": "Sports & Outdoors",
+        "quantity": 1,
+        "unit_price": 27.00,
+        "line_total": 27.00
+      }
+    ],
+    "shipping_address": {
+      "street": "7 Harbour View Rd",
+      "city": "Sydney",
+      "state": "NSW",
+      "postal_code": "2000",
+      "country": "Australia"
+    },
+    "loyalty_points": 220,
+    "promo_code": "SUMMER15",
+    "promo_discount_pct": 10,
+    "referral_source": "instagram_ad",
+    "customer_segment": "premium",
+    "estimated_delivery_date": "2024-06-12"
+  }
+]
