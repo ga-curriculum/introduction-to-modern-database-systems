@@ -1,10 +1,10 @@
+# Module 1: Introduction to Modern Database Systems
+
 ![Module 1 - Intro to Modern Databases](https://img.shields.io/badge/Module_1-Intro_to_Modern_Databases-58A6FF?style=for-the-badge)
 ![Duration](https://img.shields.io/badge/Duration-120_min-3FB950?style=for-the-badge)
 ![Tools](https://img.shields.io/badge/Tools-PostgreSQL-F78166?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Level](https://img.shields.io/badge/Level-Beginner-BC8CFF?style=for-the-badge)
 ![AI Integration](https://img.shields.io/badge/AI_Integration-Enabled-E3B341?style=for-the-badge&logo=anthropic&logoColor=white)
-
-# Module 1: Introduction to Modern Database Systems
 
 **Session Time:** 120 minutes
 
